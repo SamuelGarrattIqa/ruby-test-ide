@@ -1,0 +1,3 @@
+learn:
+  - bundle exec ruby test/weather_test.rb
+timeout: 60

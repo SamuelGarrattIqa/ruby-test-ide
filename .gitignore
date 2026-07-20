@@ -1,0 +1,19 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Gem build artifacts
+/pkg/
+/Gemfile.lock
+
+# IDE runtime data in the demo/test workspaces
+/workspace/.ruby-ide/
+/tests/fixture-workspace/.ruby-ide/
+/tests/fixture-workspace/scratch_e2e.rb
+
+.DS_Store

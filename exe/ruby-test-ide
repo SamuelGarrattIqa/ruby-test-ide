@@ -1,0 +1,42 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require 'optparse'
+require 'securerandom'
+require_relative '../lib/ruby_test_ide/version'
+
+options = { port: 3000, workspace: Dir.pwd, token: nil, no_auth: false }
+OptionParser.new do |opts|
+  opts.banner = <<~BANNER
+    ruby-test-ide #{RubyTestIDE::VERSION} — runtime-reflection IDE for Ruby
+
+    Serves an IDE for a project directory. Code is EXECUTED in sandboxed
+    workers to power completion/hover, and "Learn from tests" observes your
+    test runs to know types on mocked/unreached paths. A random access token
+    is required by default (printed on boot) — this server will run
+    whatever it's asked to.
+
+    Usage: ruby-test-ide [options]
+  BANNER
+  opts.on('-p', '--port PORT', Integer, 'Port to listen on (default 3000)') { |v| options[:port] = v }
+  opts.on('-w', '--workspace DIR', 'Project directory to serve (default: current directory)') { |v| options[:workspace] = v }
+  opts.on('--token TOKEN', 'Use this token instead of generating a random one') { |v| options[:token] = v }
+  opts.on('--no-auth', 'Disable the access token (e.g. CI) — INSECURE: anyone reaching the port can run code as you') do
+    options[:no_auth] = true
+  end
+  opts.on('-v', '--version', 'Print version') do
+    puts RubyTestIDE::VERSION
+    exit
+  end
+end.parse!
+
+# Constants in the server derive from these — set before the require.
+ENV['RUBY_TEST_IDE_WORKSPACE'] = File.expand_path(options[:workspace])
+if options[:no_auth]
+  ENV['RUBY_TEST_IDE_NO_AUTH'] = '1'
+else
+  ENV['RUBY_TEST_IDE_TOKEN'] = options[:token] || SecureRandom.hex(24)
+end
+
+require_relative '../lib/ruby_test_ide'
+RubyTestIDE.start(port: options[:port])

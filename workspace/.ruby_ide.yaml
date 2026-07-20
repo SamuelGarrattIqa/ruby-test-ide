@@ -1,0 +1,16 @@
+# RubyIDE configuration.
+#
+# learn: — any command(s) that execute your code. Each runs from the
+# workspace root with a type observer preloaded into every ruby process it
+# starts (works with minitest, rspec, rake, cucumber, or a plain script);
+# the IDE records the argument/return types your code really used.
+# Without this file, the IDE guesses: test/**/*_test.rb and spec/.
+learn:
+  - bundle exec ruby test/weather_test.rb
+  - bundle exec ruby exercise.rb
+  # - bundle exec rspec
+  # - bundle exec rake test
+  # - ruby scripts/exercise_everything.rb
+
+# Seconds allowed per command (default 60).
+timeout: 60
