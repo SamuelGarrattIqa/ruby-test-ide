@@ -24,7 +24,8 @@ Gem::Specification.new do |spec|
   spec.license = 'MIT'
   spec.required_ruby_version = '>= 3.2'
 
-  spec.metadata['rubygems_mfa_required'] = 'true'
+  # TODO: Enable this
+  # spec.metadata['rubygems_mfa_required'] = 'true'
 
   # No git dependency here: the file list is a plain glob so `rake build`
   # works before the first commit. Includes lib/ruby_test_ide/public/vendor —
