@@ -20,8 +20,7 @@ Gem::Specification.new do |spec|
     argument/return types your code really used.
   DESC
 
-  # TODO: point at the real repository before releasing.
-  spec.homepage = 'https://rubygems.org/gems/ruby-test-ide'
+  spec.homepage = 'https://github.com/SamuelGarrattIqa/ruby-test-ide'
   spec.license = 'MIT'
   spec.required_ruby_version = '>= 3.2'
 
